@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="jake.sanchez.controller.LibroController">
+    <top>
+        <Label fx:id="etiquetaTitulo" text="Gestión de Biblioteca" styleClass="titulo-principal" BorderPane.alignment="CENTER_LEFT">
+            <BorderPane.margin>
+                <Insets top="18" right="20" bottom="18" left="20"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    <center>
+        <TableView fx:id="tablaLibros" prefWidth="700" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="columnaId" text="ID" prefWidth="48"/>
+                <TableColumn fx:id="columnaTitulo" text="Título" prefWidth="175"/>
+                <TableColumn fx:id="columnaAutor" text="Autor" prefWidth="145"/>
+                <TableColumn fx:id="columnaCategoria" text="Categoría" prefWidth="110"/>
+                <TableColumn fx:id="columnaAnio" text="Año" prefWidth="65"/>
+                <TableColumn fx:id="columnaStock" text="Stock" prefWidth="65"/>
+            </columns>
+            <BorderPane.margin>
+                <Insets top="0" right="12" bottom="18" left="20"/>
+            </BorderPane.margin>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="10" prefWidth="280" styleClass="formulario">
+            <padding>
+                <Insets top="16" right="18" bottom="18" left="18"/>
+            </padding>
+            <Label fx:id="etiquetaFormulario" text="Datos del libro" styleClass="titulo-formulario"/>
+            <Label fx:id="etiquetaTituloLibro" text="Título"/>
+            <TextField fx:id="campoTitulo" promptText="Título del libro"/>
+            <Label fx:id="etiquetaAutor" text="Autor"/>
+            <TextField fx:id="campoAutor" promptText="Nombre del autor"/>
+            <Label fx:id="etiquetaCategoria" text="Categoría"/>
+            <ComboBox fx:id="comboCategoria" promptText="Selecciona una categoría" maxWidth="Infinity"/>
+            <Label fx:id="etiquetaAnio" text="Año"/>
+            <TextField fx:id="campoAnio" promptText="Ej. 2020"/>
+            <Label fx:id="etiquetaStock" text="Stock"/>
+            <TextField fx:id="campoStock" promptText="Cantidad disponible"/>
+            <VBox spacing="8" styleClass="grupo-botones">
+                <Button fx:id="botonGuardar" text="Guardar" onAction="#guardar" maxWidth="Infinity" styleClass="boton-guardar"/>
+                <Button fx:id="botonActualizar" text="Actualizar" onAction="#actualizar" maxWidth="Infinity" styleClass="boton-actualizar"/>
+                <Button fx:id="botonEliminar" text="Eliminar" onAction="#eliminar" maxWidth="Infinity" styleClass="boton-eliminar"/>
+                <Button fx:id="botonLimpiar" text="Limpiar" onAction="#limpiar" maxWidth="Infinity" styleClass="boton-limpiar"/>
+            </VBox>
+        </VBox>
+    </right>
+    <padding>
+        <Insets bottom="8"/>
+    </padding>
+</BorderPane>
